@@ -1,7 +1,28 @@
 # ChIP-Seq Data Analysis in Cancer
 
+## Do equal peak counts mean equal agreement?
+
+Two simulated pairs of reports contain six peak labels per replicate. Labels here are already matched across reports. The calculation only compares membership in sets.
+
+![Do equal peak counts mean equal agreement?](results/figures/overlap.png)
+
+**Read the figure.** Pair A shares five of seven distinct labels (71.4%). Pair B shares two of ten (20%). Identical list lengths can hide different membership. The comparison does not test differential binding or identify a cancer mechanism.
+
+**Try it.** Remove a label found only in one replicate. The intersection stays fixed while the union shrinks. Why can the overlap score rise even though the shared evidence did not increase?
+
+Run the example with base R 4.5 from the repository root. No network access is required.
+
+```bash
+Rscript --vanilla example.R
+Rscript --vanilla tests/example.R
+```
+
+[Example data](data/example/) · [Result table](results/tables/overlap.tsv) · [Code](example.R) · [Checks](tests/example.R)
+
+The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
+
 ## Overview
-This project focuses on analyzing ChIP-Seq data to identify protein-DNA interactions within cancer cells. By understanding where transcription factors and other DNA-binding proteins bind across the genome, we can gain insights into the regulatory mechanisms that may be disrupted in cancer. The analysis includes peak calling, differential binding analysis, and peak annotation, providing a complete workflow for ChIP-Seq data in cancer research.
+This project focuses on analyzing ChIP-Seq data to identify protein-DNA interactions within cancer cells. By understanding where transcription factors and other DNA-binding proteins bind across the genome, we can gain insights into the regulatory mechanisms that may be disrupted in cancer. The analysis includes peak calling, differential binding analysis, and peak annotation, as a conceptual overview of a larger study.
 
 ## Biological Context
 ChIP-Seq (Chromatin Immunoprecipitation Sequencing) is a powerful technique used to identify the binding sites of DNA-associated proteins across the genome. In cancer, abnormal binding patterns of transcription factors can lead to dysregulated gene expression, contributing to uncontrolled cell growth, metastasis, and tumor progression. This project aims to identify these aberrant binding events in cancer cells to uncover potential therapeutic targets and biomarkers.
@@ -82,5 +103,5 @@ write.csv(as.data.frame(peakAnno), file = "Annotated_Peaks.csv")
 - **Customization:** The provided scripts can be customized to focus on specific genomic regions, transcription factors, or histone marks of interest, depending on the research question.
 
 ## Conclusion
-This ChIP-Seq analysis workflow is a powerful tool for investigating protein-DNA interactions in cancer. By identifying and annotating binding sites across the genome, this project contributes to our understanding of the regulatory mechanisms that drive cancer and highlights potential therapeutic targets.
-```
+
+The bundled exercise measures agreement between reported sets. It cannot establish differential binding or clinical relevance. The original [Rcode.R](Rcode.R) requires separate inputs.

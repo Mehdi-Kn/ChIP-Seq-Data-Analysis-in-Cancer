@@ -1,0 +1,1 @@
+The two pairs and labels are fictional. A value of 1 denotes presence in a report and 0 denotes absence. Each label represents the same item across the pair. This example contains no coordinates or peak calling.
