@@ -1,0 +1,16 @@
+{
+  "source": "Ross-Innes et al. 2012, GSE32222, 10.1038/nature10730",
+  "retrieved_utc": "2026-12-27",
+  "terms": "Public GEO https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html. Aggregate statistics only.",
+  "method": "18 primary ER-positive tumor assays. MACS tables only. hg18. Integer midpoint floor((start+end)/2) divided into fixed width bins. No raw reads or genomic intervals deposited here.",
+  "downloads": {
+    "ermeta.gz": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32222/matrix/GSE32222_series_matrix.txt.gz",
+      "sha256": "49e910d48dcb904f4cc7a746e7a594c6ffcbd343824426976c2eacacd347d5cc"
+    },
+    "peaks.tar": {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE32nnn/GSE32222/suppl/GSE32222_RAW.tar",
+      "sha256": "a22078653f058c760bf7bcc4d704b6346327bc918f96895553de288ccf5f324f"
+    }
+  }
+}

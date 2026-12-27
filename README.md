@@ -1,5 +1,17 @@
 # ChIP-Seq Data Analysis in Cancer
 
+## Breast cancer · Estrogen receptor binding across tumors
+
+Across 18 primary breast tumor ChIP-seq profiles, the median overlap at 1 kb was 8.16% for three pairs sharing a tumor code and 5.77% for 150 other pairs. The two distributions overlap substantially.
+
+[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+
+![Do similar peak totals mean the same sites?](medical/results/figures/overlap.png)
+
+---
+
+## Additional teaching material
+
 ## Do equal peak counts mean equal agreement?
 
 Two simulated pairs of reports contain six peak labels per replicate. Labels here are already matched across reports. The calculation only compares membership in sets.
