@@ -1,0 +1,7 @@
+source("example.R")
+d <- read.delim("data/example/input.tsv")
+x <- calculate(d)
+stopifnot(file.size("results/figures/overlap.png") > 5000)
+stopifnot(all(x$first==6),all(x$second==6),all(x$shared==c(5,2)),all(x$jaccard_pct==c(71.4,20)))
+stopifnot(inherits(try(calculate(rbind(d,d[1,])), silent=TRUE), "try-error"))
+message("Counts and duplicate rejection passed")
