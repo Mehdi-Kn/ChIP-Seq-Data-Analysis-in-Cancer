@@ -1,37 +1,15 @@
 # ChIP-Seq Data Analysis in Cancer
 
-## Breast cancer · Estrogen receptor binding across tumors
+## Worked examples
 
-Across 18 primary breast tumor ChIP-seq profiles, the median overlap at 1 kb was 8.16% for three pairs sharing a tumor code and 5.77% for 150 other pairs. The two distributions overlap substantially.
+| Example | Starting data | Results |
+|---|---|---|
+| [Breast cancer ER binding](examples/breast-cancer-er/README.md) | 18 estrogen receptor ChIP-seq profiles | [Figure guide](examples/breast-cancer-er/results/README.md) · [Tables](examples/breast-cancer-er/results/tables/) |
+| [Peak overlap](examples/simulated-overlap/README.md) | Two simulated pairs of peak sets | [Plot](examples/simulated-overlap/results/figures/overlap.png) · [Table](examples/simulated-overlap/results/tables/overlap.tsv) |
 
-[Study walkthrough and reproduction instructions](medical/README.md) · [Data](medical/data/) · [Results](medical/results/tables/)
+[Browse both examples](examples/) · [Medical genomics course](https://mehdi-kn.github.io/genomicslab/website/medical.html)
 
-![Do similar peak totals mean the same sites?](medical/results/figures/overlap.png)
-
----
-
-## Additional teaching material
-
-## Do equal peak counts mean equal agreement?
-
-Two simulated pairs of reports contain six peak labels per replicate. Labels here are already matched across reports. The calculation only compares membership in sets.
-
-![Do equal peak counts mean equal agreement?](results/figures/overlap.png)
-
-**Read the figure.** Pair A shares five of seven distinct labels (71.4%). Pair B shares two of ten (20%). Identical list lengths can hide different membership. The comparison does not test differential binding or identify a cancer mechanism.
-
-**Try it.** Remove a label found only in one replicate. The intersection stays fixed while the union shrinks. Why can the overlap score rise even though the shared evidence did not increase?
-
-Run the example with base R 4.5 from the repository root. No network access is required.
-
-```bash
-Rscript --vanilla example.R
-Rscript --vanilla tests/example.R
-```
-
-[Example data](data/example/) · [Result table](results/tables/overlap.tsv) · [Code](example.R) · [Checks](tests/example.R)
-
-The automated checks cover this example only. The original workflow below has separate dependencies and has not been run end to end.
+The automated checks cover both examples. The original workflow below has separate requirements and has not been validated end to end here.
 
 ## Overview
 This project focuses on analyzing ChIP-Seq data to identify protein-DNA interactions within cancer cells. By understanding where transcription factors and other DNA-binding proteins bind across the genome, we can gain insights into the regulatory mechanisms that may be disrupted in cancer. The analysis includes peak calling, differential binding analysis, and peak annotation, as a conceptual overview of a larger study.
